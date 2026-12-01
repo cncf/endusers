@@ -1,11 +1,11 @@
 {
   "generated": true,
-  "collectedAt": "2026-11-03T03:50:08.397Z",
+  "collectedAt": "2026-12-01T03:56:41.862Z",
   "source": {
     "repository": "https://github.com/cncf/landscape",
-    "revision": "8c9f79de66c911f82af67c030e2546b8a7998607",
+    "revision": "50dbda00211607ce849502405f966cb729bca372",
     "file": "landscape.yml",
-    "sourceUrl": "https://github.com/cncf/landscape/blob/8c9f79de66c911f82af67c030e2546b8a7998607/landscape.yml"
+    "sourceUrl": "https://github.com/cncf/landscape/blob/50dbda00211607ce849502405f966cb729bca372/landscape.yml"
   },
   "selection": {
     "member": "CNCF Members item.enduser === true and name suffix \"(member)\"",
@@ -891,6 +891,22 @@
       "joined": "2021-04-01",
       "logoFilename": "raytheontechnologies.svg",
       "localLogo": "/img/end-user-members/9758d7208151b957-raytheontechnologies.svg",
+      "logoWarning": null
+    },
+    {
+      "sourceId": "cncf/landscape#CNCF Members/Silver/Siemens Healthineers (member)",
+      "sourceRole": "member",
+      "included": true,
+      "classificationReason": "selected-member",
+      "sourceName": "Siemens Healthineers (member)",
+      "displayName": "Siemens Healthineers",
+      "category": "CNCF Members",
+      "subcategory": "Silver",
+      "enduser": true,
+      "homepageUrl": "https://www.siemens-healthineers.com",
+      "joined": "2026-11-01",
+      "logoFilename": "siemens-healthineers.svg",
+      "localLogo": "/img/end-user-members/3f38614c9d741e7c-siemens-healthineers.svg",
       "logoWarning": null
     },
     {
