@@ -62,4 +62,4 @@ jobs:
             echo "Not lockfile-only; leaving it for maintainer review."
             exit 0
           fi
-          gh pr merge --auto "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
