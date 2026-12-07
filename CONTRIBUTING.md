@@ -326,9 +326,11 @@ Markdown lint, the document-contract tests and the build still block. The
 "Format documents" workflow opens a single `chore: format documents` pull
 request whenever formatting drift reaches `main`. Generated or data-backed
 pages, code, configuration, assets, mixed changes, and unrecognized paths keep
-the full validation, lint, and browser suites, where formatting and spelling
-fail as before. If CI cannot confidently classify a change, it uses the full
-path.
+full validation and lint, where formatting and spelling fail as before. A
+change confined to `.github/` also skips the unrelated site browser suites;
+CodeQL still analyzes workflow and composite-action changes, and mutation
+testing starts only when mutable source files change. If CI cannot confidently
+classify a change, it uses the full path, including the browser suites.
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change and run the relevant validation script.
@@ -426,8 +428,9 @@ path.
 ## End-to-end tests
 
 The Playwright suite in `tests/e2e/` exercises the built site in a browser and
-runs as the required "End-to-end tests" CI check on the full-validation path. It
-has two prerequisites that `npm run test:e2e` does not handle for you:
+runs as the required "End-to-end tests" CI check on the full-validation path,
+except for `.github`-only changes, which do not affect the rendered site. It has
+two prerequisites that `npm run test:e2e` does not handle for you:
 
 ```bash
 npm run build:production      # required first: the suite serves build/, it

@@ -63,6 +63,15 @@ export function isAuthoredDocumentPath(path) {
   return ROOT_DOCUMENTS.has(path);
 }
 
+function isGithubConfigPath(path) {
+  return (
+    typeof path === 'string' &&
+    path.startsWith('.github/') &&
+    !path.includes('\\') &&
+    !path.split('/').some((segment) => segment === '..' || segment === '.')
+  );
+}
+
 export function parseNameStatus(output) {
   if (typeof output !== 'string') return null;
   const fields = output.split('\0');
@@ -92,7 +101,17 @@ export function classifyChanges(eventName, baseSha, changes) {
     !Array.isArray(changes) ||
     changes.length === 0
   ) {
-    return { documentOnly: false, documents: [] };
+    return { documentOnly: false, documents: [], githubOnly: false };
+  }
+
+  const githubOnly = changes.every(
+    (change) =>
+      change &&
+      ['A', 'M', 'D'].includes(change.status) &&
+      isGithubConfigPath(change.path),
+  );
+  if (githubOnly) {
+    return { documentOnly: false, documents: [], githubOnly: true };
   }
 
   const documents = new Set();
@@ -102,11 +121,11 @@ export function classifyChanges(eventName, baseSha, changes) {
       !['A', 'M', 'D'].includes(change.status) ||
       !isAuthoredDocumentPath(change.path)
     ) {
-      return { documentOnly: false, documents: [] };
+      return { documentOnly: false, documents: [], githubOnly: false };
     }
     if (change.status === 'D') continue;
     if (!isRegularDocumentFile(change.path)) {
-      return { documentOnly: false, documents: [] };
+      return { documentOnly: false, documents: [], githubOnly: false };
     }
     documents.add(change.path);
   }
@@ -114,6 +133,7 @@ export function classifyChanges(eventName, baseSha, changes) {
   return {
     documentOnly: true,
     documents: [...documents],
+    githubOnly: false,
   };
 }
 
@@ -130,6 +150,7 @@ export function writeOutputs(result, outputPath = process.env.GITHUB_OUTPUT) {
     outputPath,
     [
       `document_only=${result.documentOnly}`,
+      `github_only=${result.githubOnly === true}`,
       `documents_b64=${Buffer.from(JSON.stringify(result.documents)).toString('base64')}`,
       '',
     ].join('\n'),
@@ -145,7 +166,7 @@ export function classifyCurrentEvent(
   const baseSha = baseShaForEvent(eventName, environment);
 
   if (!/^[0-9a-f]{40}$/i.test(baseSha)) {
-    return { documentOnly: false, documents: [] };
+    return { documentOnly: false, documents: [], githubOnly: false };
   }
 
   let output;
@@ -159,7 +180,7 @@ export function classifyCurrentEvent(
     warn(
       `Could not classify changed paths; using full validation: ${error.message}`,
     );
-    return { documentOnly: false, documents: [] };
+    return { documentOnly: false, documents: [], githubOnly: false };
   }
 
   const changes = parseNameStatus(output);
