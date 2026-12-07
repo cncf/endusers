@@ -151,6 +151,36 @@ test('accepts merge-group content diffs', () => {
   assert.equal(result.documentOnly, true);
 });
 
+test('classifies GitHub configuration-only changes for PRs and merge queues', () => {
+  for (const event of ['pull_request', 'merge_group']) {
+    assert.deepEqual(
+      classifyChanges(event, BASE_SHA, [
+        { status: 'M', path: '.github/workflows/ci.yml' },
+        { status: 'A', path: '.github/actions/new/action.yml' },
+        { status: 'D', path: '.github/old-config.yml' },
+      ]),
+      { documentOnly: false, documents: [], githubOnly: true },
+    );
+  }
+});
+
+test('does not classify mixed or uncertain changes as GitHub-only', () => {
+  for (const changes of [
+    [
+      { status: 'M', path: '.github/workflows/ci.yml' },
+      { status: 'M', path: 'src/component.js' },
+    ],
+    [{ status: 'R100', path: '.github/workflows/ci.yml' }],
+    [{ status: 'M', path: '.github/../src/component.js' }],
+  ]) {
+    assert.deepEqual(classifyChanges('pull_request', BASE_SHA, changes), {
+      documentOnly: false,
+      documents: [],
+      githubOnly: false,
+    });
+  }
+});
+
 test('uses full validation for empty, unknown, mixed, or uncertain changes', () => {
   const cases = [
     ['pull_request', BASE_SHA, []],
@@ -192,6 +222,7 @@ test('uses full validation for empty, unknown, mixed, or uncertain changes', () 
     assert.deepEqual(classifyChanges(event, base, changes), {
       documentOnly: false,
       documents: [],
+      githubOnly: false,
     });
   }
 });
@@ -203,7 +234,7 @@ test('does not pass through a generated or data-backed document change', () => {
   ]) {
     assert.deepEqual(
       classifyChanges('pull_request', BASE_SHA, [{ status: 'M', path }]),
-      { documentOnly: false, documents: [] },
+      { documentOnly: false, documents: [], githubOnly: false },
     );
   }
 });
@@ -214,7 +245,7 @@ test('uses full validation for document paths that are not regular files', () =>
   try {
     assert.deepEqual(
       classifyChanges('pull_request', BASE_SHA, [{ status: 'A', path }]),
-      { documentOnly: false, documents: [] },
+      { documentOnly: false, documents: [], githubOnly: false },
     );
   } finally {
     rmSync(path, { force: true });
@@ -245,6 +276,7 @@ test('classifies invalid or unsupported events as full validation', () => {
     assert.deepEqual(classifyCurrentEvent(environment, readDiff), {
       documentOnly: false,
       documents: [],
+      githubOnly: false,
     });
     assert.equal(readDiffCalled, false);
   }
@@ -260,7 +292,11 @@ test('reads the event diff and fails closed when git cannot read it', () => {
         return 'M\0docs/community/index.md\0';
       },
     ),
-    { documentOnly: true, documents: ['docs/community/index.md'] },
+    {
+      documentOnly: true,
+      documents: ['docs/community/index.md'],
+      githubOnly: false,
+    },
   );
   assert.deepEqual(gitCall, [
     'git',
@@ -281,7 +317,7 @@ test('reads the event diff and fails closed when git cannot read it', () => {
       },
       (warning) => warnings.push(warning),
     ),
-    { documentOnly: false, documents: [] },
+    { documentOnly: false, documents: [], githubOnly: false },
   );
   assert.deepEqual(warnings, [
     'Could not classify changed paths; using full validation: git unavailable',
@@ -300,10 +336,15 @@ test('writes safely encoded GitHub Actions outputs', () => {
     writeOutputs(result, outputPath);
     assert.equal(
       readFileSync(outputPath, 'utf8'),
-      `existing=value\ndocument_only=true\ndocuments_b64=${Buffer.from(
+      `existing=value\ndocument_only=true\ngithub_only=false\ndocuments_b64=${Buffer.from(
         JSON.stringify(result.documents),
       ).toString('base64')}\n`,
     );
+    writeOutputs(
+      { documentOnly: false, documents: [], githubOnly: true },
+      outputPath,
+    );
+    assert.match(readFileSync(outputPath, 'utf8'), /github_only=true\n/u);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -311,7 +352,11 @@ test('writes safely encoded GitHub Actions outputs', () => {
 
 test('requires a GitHub Actions output file', () => {
   assert.throws(
-    () => writeOutputs({ documentOnly: false, documents: [] }, ''),
+    () =>
+      writeOutputs(
+        { documentOnly: false, documents: [], githubOnly: false },
+        '',
+      ),
     {
       message: 'GITHUB_OUTPUT is required',
     },
@@ -331,8 +376,13 @@ test('runs the classifier and writes full-validation outputs', () => {
       undefined,
       (message) => logs.push(message),
     );
-    assert.deepEqual(result, { documentOnly: false, documents: [] });
+    assert.deepEqual(result, {
+      documentOnly: false,
+      documents: [],
+      githubOnly: false,
+    });
     assert.match(readFileSync(outputPath, 'utf8'), /^document_only=false\n/);
+    assert.match(readFileSync(outputPath, 'utf8'), /^github_only=false\n/m);
     assert.deepEqual(logs, ['Using full validation']);
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -349,10 +399,15 @@ test('reports the document-only classifier result', () => {
       () => ({
         documentOnly: true,
         documents: ['README.md'],
+        githubOnly: false,
       }),
       (message) => logs.push(message),
     );
-    assert.deepEqual(result, { documentOnly: true, documents: ['README.md'] });
+    assert.deepEqual(result, {
+      documentOnly: true,
+      documents: ['README.md'],
+      githubOnly: false,
+    });
     assert.match(readFileSync(outputPath, 'utf8'), /^document_only=true\n/);
     assert.deepEqual(logs, ['Document-only change: 1 changed document(s)']);
   } finally {

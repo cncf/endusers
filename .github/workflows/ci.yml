@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       document_only: ${{ steps.classify.outputs.document_only }}
+      github_only: ${{ steps.classify.outputs.github_only }}
       documents_b64: ${{ steps.classify.outputs.documents_b64 }}
     steps:
       - name: Check out repository
@@ -40,7 +41,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
-      - name: Classify changed documents
+      - name: Classify changed paths
         id: classify
         run:
           node --input-type=module -e "import { runClassifier } from
@@ -194,12 +195,14 @@ jobs:
   e2e:
     name: End-to-end tests
     # Depends on classify alone so the browser suites start alongside validate
-    # and lint instead of after them; the three jobs no longer share a critical
-    # path. A document-only change skips the browsers on the classification
-    # itself (ADR 0011, amendment of 2026-11-01). A failed classify leaves
-    # document_only unset, so the comparison below runs the browsers then too.
+    # and lint instead of after them. Authored-document-only changes skip the
+    # browsers under ADR 0011; .github-only changes skip these unrelated site
+    # browsers as well. A failed classify leaves both outputs unset, so the
+    # comparisons below run the browsers then too.
     needs: classify
-    if: ${{ !cancelled() && needs.classify.outputs.document_only != 'true' }}
+    if:
+      ${{ !cancelled() && needs.classify.outputs.github_only != 'true' &&
+      needs.classify.outputs.document_only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -239,9 +242,11 @@ jobs:
 
   e2e-coverage:
     name: End-to-end coverage
-    # Same gate as e2e, for the same reasons.
+    # Same classification gate as e2e.
     needs: classify
-    if: ${{ !cancelled() && needs.classify.outputs.document_only != 'true' }}
+    if:
+      ${{ !cancelled() && needs.classify.outputs.document_only != 'true' &&
+      needs.classify.outputs.github_only != 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
