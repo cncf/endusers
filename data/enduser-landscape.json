@@ -1,11 +1,11 @@
 {
   "generated": true,
-  "collectedAt": "2026-12-01T03:56:41.862Z",
+  "collectedAt": "2026-12-08T03:50:08.973Z",
   "source": {
     "repository": "https://github.com/cncf/landscape",
-    "revision": "50dbda00211607ce849502405f966cb729bca372",
+    "revision": "61afe689108c0247ec434424f6e86c9bba8b91e7",
     "file": "landscape.yml",
-    "sourceUrl": "https://github.com/cncf/landscape/blob/50dbda00211607ce849502405f966cb729bca372/landscape.yml"
+    "sourceUrl": "https://github.com/cncf/landscape/blob/61afe689108c0247ec434424f6e86c9bba8b91e7/landscape.yml"
   },
   "selection": {
     "member": "CNCF Members item.enduser === true and name suffix \"(member)\"",
@@ -1438,11 +1438,11 @@
       "logoWarning": null
     },
     {
-      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/CarGurus (supporter)",
-      "sourceRole": "supporter",
-      "included": false,
-      "classificationReason": "legacy-supporter-audit-only",
-      "sourceName": "CarGurus (supporter)",
+      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/CarGurus (contributor)",
+      "sourceRole": "contributor",
+      "included": true,
+      "classificationReason": "selected-contributor",
+      "sourceName": "CarGurus (contributor)",
       "displayName": "CarGurus",
       "category": "CNCF Members",
       "subcategory": "End User Supporter and Contributor",
@@ -1450,7 +1450,7 @@
       "homepageUrl": "https://www.cargurus.com",
       "joined": "2024-12-01",
       "logoFilename": "cargurus.svg",
-      "localLogo": null,
+      "localLogo": "/img/end-user-members/f4686e72f01d3f6c-cargurus.svg",
       "logoWarning": null
     },
     {
@@ -1742,11 +1742,11 @@
       "logoWarning": null
     },
     {
-      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/LinkedIn (supporter)",
-      "sourceRole": "supporter",
-      "included": false,
-      "classificationReason": "legacy-supporter-audit-only",
-      "sourceName": "LinkedIn (supporter)",
+      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/LinkedIn (contributor)",
+      "sourceRole": "contributor",
+      "included": true,
+      "classificationReason": "selected-contributor",
+      "sourceName": "LinkedIn (contributor)",
       "displayName": "LinkedIn",
       "category": "CNCF Members",
       "subcategory": "End User Supporter and Contributor",
@@ -1754,7 +1754,7 @@
       "homepageUrl": "https://www.linkedin.com",
       "joined": "2023-12-01",
       "logoFilename": "linkedin.svg",
-      "localLogo": null,
+      "localLogo": "/img/end-user-members/fe744b002e631018-linkedin.svg",
       "logoWarning": null
     },
     {
@@ -2126,22 +2126,6 @@
       "logoWarning": null
     },
     {
-      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/ProSiebenSat.1 (supporter)",
-      "sourceRole": "supporter",
-      "included": false,
-      "classificationReason": "legacy-supporter-audit-only",
-      "sourceName": "ProSiebenSat.1 (supporter)",
-      "displayName": "ProSiebenSat.1",
-      "category": "CNCF Members",
-      "subcategory": "End User Supporter and Contributor",
-      "enduser": false,
-      "homepageUrl": "https://www.karriere.prosiebensat1.com/",
-      "joined": "2020-12-01",
-      "logoFilename": "prosiebensat1.svg",
-      "localLogo": null,
-      "logoWarning": null
-    },
-    {
       "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/Reddit (supporter)",
       "sourceRole": "supporter",
       "included": false,
@@ -2446,11 +2430,11 @@
       "logoWarning": null
     },
     {
-      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/Yahoo (supporter)",
-      "sourceRole": "supporter",
-      "included": false,
-      "classificationReason": "legacy-supporter-audit-only",
-      "sourceName": "Yahoo (supporter)",
+      "sourceId": "cncf/landscape#CNCF Members/End User Supporter and Contributor/Yahoo (contributor)",
+      "sourceRole": "contributor",
+      "included": true,
+      "classificationReason": "selected-contributor",
+      "sourceName": "Yahoo (contributor)",
       "displayName": "Yahoo",
       "category": "CNCF Members",
       "subcategory": "End User Supporter and Contributor",
@@ -2458,7 +2442,7 @@
       "homepageUrl": "https://www.yahoo.com/",
       "joined": "2021-12-01",
       "logoFilename": "yahoo.svg",
-      "localLogo": null,
+      "localLogo": "/img/end-user-members/1c680f203f3ef8ad-yahoo.svg",
       "logoWarning": null
     },
     {
