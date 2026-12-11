@@ -163,6 +163,25 @@
     ]
   },
   {
+    "id": "cloudbrowser",
+    "title": "Rolling updates for a persistent cloud browser",
+    "organization": "Cloudbrowser",
+    "summary": "Cloudbrowser provides persistent Chrome desktops for AI agents and browser automation. Tools can attach to a running browser over CDP. An authorized person can watch or operate the same browser through Live View.",
+    "industries": ["Developer tools", "browser automation"],
+    "tags": [
+      "kubernetes",
+      "browser automation",
+      "websocket",
+      "rolling updates"
+    ],
+    "projects": ["Kubernetes"],
+    "sourceUrl": "https://github.com/cncf/endusers/issues/2145",
+    "sourceIssue": 2145,
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "assets": []
+  },
+  {
     "id": "colopl",
     "title": "Colopl's FESTIBATTLE Infrastructure Architecture: Dedicated Game Servers with Agones on Kubernetes",
     "organization": "Colopl Inc.",

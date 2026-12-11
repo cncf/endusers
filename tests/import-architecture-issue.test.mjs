@@ -673,6 +673,35 @@ test('skips blank and commented lines in the projects field', () => {
   }
 });
 
+// The form's placeholder renders the one-project-per-line shape as code, so
+// submitters paste the list inside a fence. The fence markers are markup and
+// must not become catalog entries.
+test('ignores code fences around the projects field', () => {
+  const run = runImportArchitectureIssue({
+    issue: fixtureIssue(
+      {},
+      {
+        'Relevant CNCF Projects':
+          '```text\n' +
+          'Kubernetes | | | | Core platform.\n' +
+          '\n' +
+          'Prometheus\n' +
+          '```',
+      },
+    ),
+  });
+  try {
+    assert.equal(run.status, 0, run.stderr);
+    const catalog = run.readJson('data/architectures/catalog.json');
+    assert.deepEqual(catalog[0].projects, ['Kubernetes', 'Prometheus']);
+    const page = run.read('docs/architectures/acme-corp/index.md');
+    assert.doesNotMatch(page, /```/);
+    assert.doesNotMatch(page, /CNCFProjectCard name=\{"```/);
+  } finally {
+    run.cleanup();
+  }
+});
+
 // GitHub always emits `### <label>\n`, but a hand-edited body can end on a
 // bare heading with no trailing newline; that block has no value to record.
 test('ignores a trailing heading that has no response line', () => {

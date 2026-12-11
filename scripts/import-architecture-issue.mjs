@@ -259,12 +259,17 @@ function uniqueId(base, issueNumber) {
  * Parses the "Relevant CNCF Projects" field, one project per line in the form
  * `Name | Logo URL | Using since | Current version | Description`. Trailing
  * columns may be omitted; only Name is required.
+ *
+ * Submitters routinely wrap the list in a Markdown code fence, because the
+ * placeholder in the form renders that way. The fence lines are markup, not a
+ * project: kept, they became catalog entries named "```text" and rendered as
+ * empty project cards.
  */
 function parseProjects(value) {
   return value
     .split('\n')
     .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'))
+    .filter((line) => line && !isFenceOrComment(line))
     .map((line) => {
       const [name, logo, since, version, description] = line
         .split('|')
@@ -272,6 +277,11 @@ function parseProjects(value) {
       return { name, logo: logo || null, since, version, description };
     })
     .filter((project) => project.name);
+}
+
+/** Whether a line is markup rather than a project: a comment or a fence. */
+function isFenceOrComment(line) {
+  return line.startsWith('#') || line.startsWith('```');
 }
 
 function renderProjectsSection(projects) {
