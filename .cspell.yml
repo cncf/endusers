@@ -315,3 +315,7 @@ words:
   - waypoints
   - webhooks
   - ztunnel
+  # docs/architectures/gradiant/index.md (organization and technical terms)
+  - Gradiant
+  - VFIO
+  - partitionable

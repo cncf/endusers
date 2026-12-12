@@ -215,6 +215,45 @@
     ]
   },
   {
+    "id": "gradiant",
+    "title": "Gradiant - A multi-tenant AI developer platform with Kubernetes DRA and NVIDIA MIG",
+    "organization": "Gradiant",
+    "summary": "Gradiant shares two NVIDIA H100 GPUs across project teams with Kubernetes Dynamic Resource Allocation, dynamic MIG partitioning, project namespaces and device quotas, and DRA-aware cost attribution in its developer portal.",
+    "industries": [
+      "Research and Development",
+      "Information and Communication Technologies"
+    ],
+    "tags": [
+      "kubernetes",
+      "dynamic-resource-allocation",
+      "gpu",
+      "nvidia-mig",
+      "multitenancy",
+      "platform-engineering",
+      "private-cloud",
+      "openstack",
+      "gitops",
+      "observability",
+      "cost-allocation"
+    ],
+    "projects": [
+      "Kubernetes",
+      "Keycloak",
+      "Flux",
+      "Prometheus",
+      "OpenCost",
+      "Backstage"
+    ],
+    "sourceUrl": "https://github.com/cncf/endusers/issues/2151",
+    "sourceIssue": 2151,
+    "published": "2026-12-04",
+    "updated": "2026-12-05",
+    "assets": [
+      "/img/architectures/gradiant/architecture.svg",
+      "/img/architectures/gradiant/gpu-lifecycle.svg"
+    ]
+  },
+  {
     "id": "sncf-onprem",
     "title": "A Private Cloud \"Kubernetes Service\" deployable anywhere.",
     "organization": "SNCF",
