@@ -53,8 +53,8 @@ workflow, which runs `npm run collect:radar-reports` and
 case studies refresh the same way through the daily
 [`refresh-metrics.yml`](https://github.com/cncf/endusers/blob/main/.github/workflows/refresh-metrics.yml)
 workflow (`npm run collect:case-studies`). See
-[`data/case-studies.json`](https://github.com/cncf/endusers/blob/main/data/case-studies.json)
-[`data/radar-reports.json`](https://github.com/cncf/endusers/blob/main/data/radar-reports.json)
+[`data/case-studies.json`](https://github.com/cncf/endusers/blob/main/data/case-studies.json),
+[`data/radar-reports.json`](https://github.com/cncf/endusers/blob/main/data/radar-reports.json),
 and
 [`data/survey-reports.json`](https://github.com/cncf/endusers/blob/main/data/survey-reports.json)
 for the raw, machine-readable data behind each page.
