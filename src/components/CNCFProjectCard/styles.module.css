@@ -46,7 +46,7 @@
 
 .logoBox {
   align-items: center;
-  background: var(--ifm-color-emphasis-100);
+  background: #fff;
   border: 1px solid var(--ifm-color-emphasis-200);
   border-radius: 6px;
   display: flex;
@@ -65,7 +65,7 @@
 }
 
 .fallback {
-  color: var(--ifm-color-primary);
+  color: var(--cncf-button-background);
   font-size: 1.25rem;
   font-weight: 800;
 }
