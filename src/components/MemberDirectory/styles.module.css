@@ -235,8 +235,11 @@
 .linkList a {
   align-items: center;
   display: inline-flex;
-  gap: 0.35rem;
   font-weight: 600;
+  gap: 0.35rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .awardList {
