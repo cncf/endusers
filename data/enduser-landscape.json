@@ -1,11 +1,11 @@
 {
   "generated": true,
-  "collectedAt": "2026-12-08T03:50:08.973Z",
+  "collectedAt": "2026-12-15T03:53:16.219Z",
   "source": {
     "repository": "https://github.com/cncf/landscape",
-    "revision": "61afe689108c0247ec434424f6e86c9bba8b91e7",
+    "revision": "24390d6527bf044ef0516eed2e06eee9d4340b83",
     "file": "landscape.yml",
-    "sourceUrl": "https://github.com/cncf/landscape/blob/61afe689108c0247ec434424f6e86c9bba8b91e7/landscape.yml"
+    "sourceUrl": "https://github.com/cncf/landscape/blob/24390d6527bf044ef0516eed2e06eee9d4340b83/landscape.yml"
   },
   "selection": {
     "member": "CNCF Members item.enduser === true and name suffix \"(member)\"",
@@ -251,6 +251,22 @@
       "joined": "2017-08-01",
       "logoFilename": "bloomberg-member.svg",
       "localLogo": "/img/end-user-members/f610eb6c9b33481a-bloomberg-member.svg",
+      "logoWarning": null
+    },
+    {
+      "sourceId": "cncf/landscape#CNCF Members/Silver/BNSF Railway Company (member)",
+      "sourceRole": "member",
+      "included": true,
+      "classificationReason": "selected-member",
+      "sourceName": "BNSF Railway Company (member)",
+      "displayName": "BNSF Railway Company",
+      "category": "CNCF Members",
+      "subcategory": "Silver",
+      "enduser": true,
+      "homepageUrl": "https://bnsf.com",
+      "joined": "2026-12-01",
+      "logoFilename": "bnsf-railway-company.svg",
+      "localLogo": "/img/end-user-members/f43264d3adb900d9-bnsf-railway-company.svg",
       "logoWarning": null
     },
     {
