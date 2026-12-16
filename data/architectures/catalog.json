@@ -215,6 +215,20 @@
     ]
   },
   {
+    "id": "gameserverkings",
+    "title": "GameServerKings monitors a global game-hosting network on bare-metal Kubernetes",
+    "organization": "GameServerKings",
+    "summary": "Our global DDoS mitigation fleet produces one-second telemetry for tens of thousands of IP addresses. We wanted to keep that resolution and retain enough history to compare how the network behaves over time.",
+    "industries": ["Game hosting", "Dedicated server hosting"],
+    "tags": ["kubernetes", "observability", "bare-metal", "time-series"],
+    "projects": ["Kubernetes"],
+    "sourceUrl": "https://github.com/cncf/endusers/issues/2167",
+    "sourceIssue": 2167,
+    "published": "2026-12-15",
+    "updated": "2026-12-16",
+    "assets": []
+  },
+  {
     "id": "sncf-onprem",
     "title": "A Private Cloud \"Kubernetes Service\" deployable anywhere.",
     "organization": "SNCF",
