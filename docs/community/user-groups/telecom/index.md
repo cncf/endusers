@@ -5,6 +5,8 @@ description: Cloud native collaboration for telecom end users.
 slug: /community/user-groups/telecom
 ---
 
+import { UserGroupFacts, UserGroupLeads } from '@site/src/components/UserGroup';
+
 # Telecom User Group
 
 The [CNCF Telecom User Group](https://github.com/cncf/telecom-user-group) is a
@@ -16,6 +18,10 @@ carrier-grade platforms.
 > **Status:** the group is under a renewal process and the co-chairs of the
 > group are working on re-establishing the group meetings.
 
+## Leads
+
+<UserGroupLeads group="telecom" />
+
 ## Who should join
 
 - Network and platform engineers at telecom operators
@@ -24,10 +30,10 @@ carrier-grade platforms.
 
 ## How to participate
 
-- Join the mailing list by [clicking here](https://lists.cncf.io/g/telecom-user-group)
+<UserGroupFacts group="telecom" />
+
 - Visit the [GitHub repository](https://github.com/cncf/telecom-user-group) for
-  meeting details, resources, and how to join
-- Join `#ug-telecom` on [CNCF Slack](https://slack.cncf.io/)
+  resources and how to join
 - Introduce yourself and ask questions in the repository discussions
 
 ## Related resources

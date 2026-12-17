@@ -5,6 +5,8 @@ description: Cloud native collaboration for public-sector end users.
 slug: /community/user-groups/public-sector
 ---
 
+import { UserGroupFacts, UserGroupLeads } from '@site/src/components/UserGroup';
+
 # Public Sector User Group
 
 The
@@ -12,6 +14,10 @@ The
 is a community for organizations running cloud native technologies in
 public-sector environments. Discussions cover compliance, procurement, security,
 and operational patterns unique to government and public institutions.
+
+## Leads
+
+<UserGroupLeads group="public-sector" />
 
 ## Who should join
 
@@ -21,19 +27,13 @@ and operational patterns unique to government and public institutions.
 
 ## How to participate
 
+<UserGroupFacts group="public-sector" />
+
 - Visit the
   [CNCF community page](https://community.cncf.io/public-sector-user-group/) for
   participation details
-- Join `#ug-public-sector` on [CNCF Slack](https://slack.cncf.io/) (the channel
-  named in the group's
-  [charter](https://github.com/cncf/public-sector-user-group/blob/main/charter.md))
 - Browse resources and meeting information in the
   [GitHub repository](https://github.com/cncf/public-sector-user-group)
-
-## Meeting cadence
-
-The group meets biweekly on Wednesdays at 2:00 PM US/Eastern. Check the
-community page or repository for the next meeting and agenda.
 
 ## Related resources
 

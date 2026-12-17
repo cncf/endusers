@@ -1,0 +1,16 @@
+.facts {
+  margin-bottom: 1.5rem;
+}
+
+.meetingLinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-left: 0.75rem;
+}
+
+.sourceNote {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}

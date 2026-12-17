@@ -5,6 +5,8 @@ description: Cloud native collaboration for platform engineering end users.
 slug: /community/user-groups/platform-engineering
 ---
 
+import { UserGroupFacts, UserGroupLeads } from '@site/src/components/UserGroup';
+
 # Platform Engineering User Group
 
 The
@@ -14,6 +16,10 @@ development teams self-service their infrastructure needs while maintaining
 consistency, security, and governance across an organization. See
 [Governance](../../technical-advisory-board/governance.md) for how User Groups
 are formed and run.
+
+## Leads
+
+<UserGroupLeads group="platform-engineering" />
 
 ## Focus areas
 
@@ -37,6 +43,8 @@ are formed and run.
 - Engineering leaders measuring and improving developer experience
 
 ## How to participate
+
+<UserGroupFacts group="platform-engineering" />
 
 - Find the group's home, initiatives, and meeting details at
   [cloudnativeplatforms.com](https://www.cloudnativeplatforms.com/) and its

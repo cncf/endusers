@@ -1,0 +1,196 @@
+{
+  "fetchedAt": "2026-12-17T15:29:45.471Z",
+  "source": "https://github.com/cncf/tab/blob/main/gov.yaml",
+  "groups": [
+    {
+      "slug": "platform-engineering",
+      "name": "Platform Engineering User Group",
+      "charter": "https://github.com/cncf/tab/blob/main/user-groups/platform-engineering/CHARTER.md",
+      "website": {
+        "name": "Platform Engineering User Group LFX Page",
+        "url": "https://app.lfx.dev/foundation/groups/7938720d-c1dd-464b-b259-23b0c008a4ca"
+      },
+      "meetings": [],
+      "contact": {
+        "slackChannel": null,
+        "slackUrl": null,
+        "mailingList": null
+      },
+      "leads": [
+        {
+          "name": "Colin Griffin",
+          "company": "Krumware",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/krumware.png",
+          "github": "krumware",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        },
+        {
+          "name": "Chris Plank",
+          "company": "NatWest",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/ChrisPlank.png",
+          "github": "ChrisPlank",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        },
+        {
+          "name": "Atul Sharma",
+          "company": "Improving",
+          "role": "Chair",
+          "bio": "Atulpriya Sharma, known as Maharaj in the cloud native community, is a Principal Developer Advocate at Improving and a CNCF Ambassador. He started in manual QA engineering over a decade ago and now leads developer relations, focusing on platform engineering, Kubernetes, and developer experience. He has spoken at every KubeCon since Chicago 2023 and co-chaired KubeCon India 2025. He is Co-Chair of the CNCF Platform Engineering Technical Community Group and an organiser of Cloud Native Hyderabad.",
+          "location": "Hyderabad, India",
+          "image": "https://raw.githubusercontent.com/cncf/people/main/images/atulpriya-sharma.jpg",
+          "github": "techmaharaj",
+          "linkedin": "atulpriyasharma",
+          "twitter": "TheTechMaharaj",
+          "blog": "https://techmaharaj.in"
+        }
+      ]
+    },
+    {
+      "slug": "public-sector",
+      "name": "Public Sector User Group",
+      "charter": "https://github.com/cncf/tab/blob/main/user-groups/public-sector/CHARTER.md",
+      "website": {
+        "name": "Public Sector User Group LFX Page",
+        "url": "https://app.lfx.dev/foundation/groups/10ab38a8-b18e-4df4-ba02-40d299392d1f"
+      },
+      "meetings": [
+        {
+          "description": "Biweekly on Wednesdays at 2 PM EST / 1900 UTC",
+          "meetingUrl": "https://zoom-lfx.platform.linuxfoundation.org/meeting/98294572507",
+          "notesUrl": "https://docs.google.com/document/d/1P0zc4p5lC0HcfAz95tB-M1oELt_wfoOeZUOPF4Y3Kz8/edit",
+          "recordingsUrl": null
+        }
+      ],
+      "contact": {
+        "slackChannel": "ug-public-sector",
+        "slackUrl": "https://cloud-native.slack.com/archives/C04RQ9L9KFS",
+        "mailingList": null
+      },
+      "leads": [
+        {
+          "name": "Will Crum",
+          "company": "Defense Unicorns",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/wcrum.png",
+          "github": "wcrum",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        },
+        {
+          "name": "Daniel Moch",
+          "company": "Lockheed Martin",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/djmoch.png",
+          "github": "djmoch",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        }
+      ]
+    },
+    {
+      "slug": "research",
+      "name": "Research User Group",
+      "charter": "https://github.com/cncf/tab/blob/main/user-groups/research/CHARTER.md",
+      "website": {
+        "name": "Website",
+        "url": "https://app.lfx.dev/foundation/groups/67303e7c-13be-420c-aaf4-8374fc400573"
+      },
+      "meetings": [
+        {
+          "description": "First and third Wednesday of every month at 17:00 CET / 8:00 PT",
+          "meetingUrl": null,
+          "notesUrl": "https://docs.google.com/document/d/1vvXxW4Cd4P5gcmWGz-_yKbgJex2_NlSWaHtsk_56TnA/edit",
+          "recordingsUrl": null
+        }
+      ],
+      "contact": {
+        "slackChannel": "ug-research",
+        "slackUrl": "https://cloud-native.slack.com/archives/CTW1NRLBW",
+        "mailingList": null
+      },
+      "leads": [
+        {
+          "name": "Carolina Lindqvist",
+          "company": "EPFL",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/carolili.png",
+          "github": "carolili",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        },
+        {
+          "name": "Satarupa Deb",
+          "company": "Independent",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/Satarupa22-SD.png",
+          "github": "Satarupa22-SD",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        }
+      ]
+    },
+    {
+      "slug": "telecom",
+      "name": "Telecom User Group",
+      "charter": "https://github.com/cncf/tab/blob/main/user-groups/telecom/CHARTER.md",
+      "website": {
+        "name": "Telecom User Group LFX Page",
+        "url": "https://app.lfx.dev/foundation/groups/10b510ab-2c5b-488a-ad9d-d136c01a2fb2"
+      },
+      "meetings": [],
+      "contact": {
+        "slackChannel": "ug-telecom",
+        "slackUrl": "https://cloud-native.slack.com/archives/CACPR914Z",
+        "mailingList": "telecom-user-group@lists.cncf.io"
+      },
+      "leads": [
+        {
+          "name": "Riccardo Gasparetto Stori",
+          "company": "Vodafone",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/rgstori.png",
+          "github": "rgstori",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        },
+        {
+          "name": "Gergely Csatari",
+          "company": "Nokia",
+          "role": "Chair",
+          "bio": "",
+          "location": "",
+          "image": "https://github.com/CsatariGergely.png",
+          "github": "CsatariGergely",
+          "linkedin": null,
+          "twitter": null,
+          "blog": ""
+        }
+      ]
+    }
+  ]
+}

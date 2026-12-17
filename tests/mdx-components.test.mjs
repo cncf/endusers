@@ -42,12 +42,25 @@ function usedComponents(source) {
   );
 }
 
+// Default imports (`import Foo from`) and named imports (`import { Foo, Bar }
+// from`), which is how a page pulls several components from one module.
 function importsOf(source) {
   const map = new Map();
-  for (const [, local, specifier] of source.matchAll(
-    /^import\s+([A-Za-z_$][\w$]*)\s+from\s+'([^']+)';?\s*$/gm,
+  for (const [, single, named, specifier] of source.matchAll(
+    /^import\s+(?:([A-Za-z_$][\w$]*)|\{([^}]*)\})\s+from\s+'([^']+)';?\s*$/gm,
   )) {
-    map.set(local, specifier);
+    const locals = single
+      ? [single]
+      : named
+          .split(',')
+          .map((part) =>
+            part
+              .trim()
+              .split(/\s+as\s+/)
+              .pop(),
+          )
+          .filter(Boolean);
+    for (const local of locals) map.set(local, specifier);
   }
   return map;
 }

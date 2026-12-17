@@ -1,11 +1,11 @@
-// Render contract for src/components/CommunityPeople/index.js.
+// Render contract for src/components/CommunityPeople/index.js and the shared
+// src/components/shared/PersonProfile.js it delegates to.
 //
-// The component bakes `@site/data/community-people.json` in at module scope
-// and keeps the open/closed state of each profile dialog in local state, so
-// neither `PersonCard` nor `PersonDialog` is reachable as an export. Both are
-// recovered from the element tree the exported component returns and then
-// driven through React's hook dispatcher, which is the only way to reach the
-// conditional rendering inside them.
+// `CommunityPeople` bakes `@site/data/community-people.json` in at module
+// scope and hands the section's people to `PeopleGrid`; `PersonCard` keeps
+// the open/closed state of its `PersonDialog` in local state. The card and
+// dialog are driven through React's hook dispatcher, which is the only way to
+// reach the conditional rendering inside them.
 //
 // The dispatcher is deliberately local to this file rather than an extension
 // of ./tools/react-hook-driver.mjs: it collects effects without running them,
@@ -30,6 +30,11 @@ const CommunityPeople = (
   await importSource('src/components/CommunityPeople/index.js')
 ).default;
 const peopleData = (await importSource('data/community-people.json')).default;
+const {
+  default: PeopleGrid,
+  PersonCard,
+  PersonDialog,
+} = await importSource('src/components/shared/PersonProfile.js');
 const ProfileDialogShell = (
   await importSource('src/components/shared/ProfileDialogShell.js')
 ).default;
@@ -116,12 +121,7 @@ function findByClass(tree, className) {
   return undefined;
 }
 
-// `PersonCard` and `PersonDialog` are private, so they are taken from the tree
-// the exported component produces rather than imported.
 const SECTIONS = Object.keys(peopleData.people);
-const SAMPLE_SECTION = SECTIONS[0];
-const PersonCard = CommunityPeople({ section: SAMPLE_SECTION }).props
-  .children[0].type;
 
 const FULL_PERSON = {
   name: 'Ada Lovelace',
@@ -144,7 +144,7 @@ function openDialog(person) {
 }
 
 const { dialogElement: SAMPLE_DIALOG } = openDialog(FULL_PERSON);
-const PersonDialog = SAMPLE_DIALOG.type;
+assert.equal(SAMPLE_DIALOG.type, PersonDialog);
 
 function renderDialog(person, onClose = () => {}) {
   return render(PersonDialog, {
@@ -156,29 +156,46 @@ function renderDialog(person, onClose = () => {}) {
 
 // --- CommunityPeople ------------------------------------------------------
 
-test('renders one card per person in the requested section', () => {
+test('hands the requested section to the shared grid without a kicker', () => {
   for (const section of SECTIONS) {
     const tree = CommunityPeople({ section });
+    assert.equal(tree.type, PeopleGrid);
+    assert.equal(tree.props.people, peopleData.people[section]);
+    assert.equal(tree.props.kicker, undefined);
+  }
+});
+
+test('an unknown or missing section renders an empty grid', () => {
+  assert.deepEqual(
+    CommunityPeople({ section: 'no-such-section' }).props.people,
+    [],
+  );
+  assert.deepEqual(CommunityPeople({}).props.people, []);
+});
+
+// --- PeopleGrid -----------------------------------------------------------
+
+test('renders one card per person, forwarding the kicker', () => {
+  for (const section of SECTIONS) {
+    const people = peopleData.people[section];
+    const tree = PeopleGrid({ people, kicker: 'Example group' });
     assert.equal(tree.props.className, 'peopleGrid');
     const cards = tree.props.children;
     assert.equal(cards.length, peopleData.people[section].length);
     assert.ok(cards.length > 0, `section ${section} has no people to render`);
     for (const [index, card] of cards.entries()) {
       assert.equal(card.type, PersonCard);
-      assert.equal(card.props.person, peopleData.people[section][index]);
-      assert.equal(card.key, peopleData.people[section][index].name);
+      assert.equal(card.props.person, people[index]);
+      assert.equal(card.props.kicker, 'Example group');
+      assert.equal(card.key, people[index].name);
     }
   }
 });
 
-test('an unknown section renders an empty grid instead of throwing', () => {
-  const tree = CommunityPeople({ section: 'no-such-section' });
+test('an empty people list renders an empty grid instead of throwing', () => {
+  const tree = PeopleGrid({ people: [] });
   assert.equal(tree.props.className, 'peopleGrid');
   assert.deepEqual(tree.props.children, []);
-});
-
-test('a missing section prop renders an empty grid', () => {
-  assert.deepEqual(CommunityPeople({}).props.children, []);
 });
 
 // --- PersonCard -----------------------------------------------------------
@@ -301,6 +318,24 @@ test('a mousedown inside the dialog does not close it', () => {
     currentTarget: {},
   });
   assert.equal(closed, 0);
+});
+
+test('the kicker defaults to the community label and accepts an override', () => {
+  const { tree } = renderDialog(FULL_PERSON);
+  assert.equal(
+    textOf(findByType(tree, ProfileKicker)),
+    'CNCF end-user community',
+  );
+  const { tree: custom } = render(PersonDialog, {
+    person: FULL_PERSON,
+    kicker: 'Research User Group',
+    onClose() {},
+    triggerRef: { current: null },
+  });
+  assert.equal(
+    textOf(findByType(custom, ProfileKicker)),
+    'Research User Group',
+  );
 });
 
 test('the dialog joins role and company with a separator', () => {
