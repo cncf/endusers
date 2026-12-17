@@ -83,12 +83,16 @@ test('classifies PR and merge-queue changes with a complete diff base', () => {
     '${{ steps.classify.outputs.document_only }}',
   );
   assert.equal(
+    classify.outputs.github_only,
+    '${{ steps.classify.outputs.github_only }}',
+  );
+  assert.equal(
     classify.outputs.documents_b64,
     '${{ steps.classify.outputs.documents_b64 }}',
   );
   assert.equal(classify.steps[0].with['fetch-depth'], 0);
   assert.match(
-    step('classify', 'Classify changed documents').run,
+    step('classify', 'Classify changed paths').run,
     /runClassifier\(\)/u,
   );
 });
@@ -195,6 +199,7 @@ test('limits focused lint to changed documents and skips browsers on the classif
     assert.equal(job.needs, 'classify', `${id} must depend on classify alone`);
     assert.match(job.if, /!cancelled\(\)/u);
     assert.match(job.if, /needs\.classify\.outputs\.document_only != 'true'/u);
+    assert.match(job.if, /needs\.classify\.outputs\.github_only != 'true'/u);
     assert.doesNotMatch(job.if, /needs\.(?:validate|lint)\./u);
     assert.doesNotMatch(
       job.if,

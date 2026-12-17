@@ -72,9 +72,8 @@ const PULL_REQUEST_WORKFLOWS = new Map([
   ],
   [
     'mutation.yml',
-    'StrykerJS mutation testing of the src/ and scripts/lib/ files the ' +
-      'pull request changes, against the break threshold in ' +
-      'stryker.config.mjs.',
+    'StrykerJS mutation testing, path-filtered to src/ and scripts/lib/ ' +
+      'source files changed by the pull request.',
   ],
 ]);
 
@@ -199,6 +198,17 @@ test('every recorded pull_request workflow exists and says what it gates', () =>
       `PULL_REQUEST_WORKFLOWS entry ${file} must record what it contributes`,
     );
   }
+});
+
+test('mutation testing only starts on pull requests with mutable source changes', () => {
+  const mutation = workflows.get('mutation.yml');
+  const triggers = mutation.on ?? mutation.true;
+  assert.deepEqual(triggers.pull_request.paths, [
+    'src/**/*.js',
+    'src/**/*.mjs',
+    'scripts/lib/**/*.mjs',
+  ]);
+  assert.ok(Object.hasOwn(triggers, 'workflow_dispatch'));
 });
 
 test('only allowlisted jobs opt out of failing', () => {

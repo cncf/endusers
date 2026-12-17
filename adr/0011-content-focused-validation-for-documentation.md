@@ -9,6 +9,9 @@
   Amended 2026-11-01: the browser jobs are skipped on the document-only
   classification alone and no longer wait for the validation and lint jobs; see
   [Amendment: browser jobs run alongside validation](#amendment-browser-jobs-run-alongside-validation-2026-11-01).
+  Amended 2026-12-07: `.github`-only changes also skip browser tests, and
+  mutation testing starts only for mutable source changes; see
+  [Amendment: skip unrelated tests for GitHub configuration changes](#amendment-skip-unrelated-tests-for-github-configuration-changes-2026-12-07).
 - **Date**: 2026-10-29
 - **Related**:
   [ADR 0008](./0008-scope-agent-findings-to-user-observable-change.md),
@@ -86,9 +89,11 @@ or generated outputs always use full validation.
 ### All other changes
 
 Code, test, workflow, configuration, data, generated-content, mixed, and
-unrecognized changes continue to run the existing full validation, lint,
-end-to-end, and end-to-end coverage checks. Manual workflow dispatch also keeps
-the full path.
+unrecognized changes continue to run full validation and lint. End-to-end and
+end-to-end coverage checks run except for authored-document-only changes and
+`.github`-only changes (see the amendments below). Mutation testing runs for
+pull requests that change mutable source files under `src/` or `scripts/lib/`.
+Manual workflow dispatch also keeps the full validation path.
 
 The classifier must support both `pull_request` and `merge_group` events. It
 must evaluate the complete applicable diff, including additions, deletions, and
@@ -216,3 +221,34 @@ adds a second signal to a decision that is already made.
   check instead of one red check and two green browser suites.
 - `tests/content-only-ci-workflow.test.mjs` binds the new shape: either browser
   job depending on `validate` or `lint` again fails the suite.
+
+## Amendment: skip unrelated tests for GitHub configuration changes (2026-12-07)
+
+Changes confined to `.github/` update CI workflows, composite actions, or
+repository automation; they do not change the rendered site. Running the two
+Playwright suites against the site therefore adds time without validating those
+changes. The mutation workflow also used to start for every pull request, install
+dependencies, and then exit without mutating anything when no mutable source
+file had changed.
+
+### What changes for GitHub-only changes
+
+1. The path classifier emits a separate `.github`-only result for non-empty
+   pull-request and merge-queue diffs whose every changed path is under
+   `.github/`. Mixed, malformed, or unclassifiable changes are not eligible.
+2. The `e2e` and `e2e-coverage` jobs skip on a positive document-only or
+   `.github`-only classification. A failed classifier still runs both browser
+   jobs. The required validation and lint jobs remain unchanged, and CodeQL
+   continues to analyze workflow and composite-action changes.
+3. The mutation workflow's pull-request trigger is path-filtered to the
+   JavaScript and MJS files it can mutate under `src/` and `scripts/lib/`.
+   Manual dispatch still runs the full mutation set.
+
+### Effects for GitHub-only pull requests
+
+- Workflow-only and action-only pull requests no longer wait for unrelated
+  browser suites or a mutation job that has no eligible source to mutate.
+- Workflow validation, repository lint, CodeQL, required check names, and the
+  classifier's fail-safe behavior remain in place.
+- Mixed changes and changes outside `.github/` retain the browser suites;
+  source changes still trigger mutation testing.

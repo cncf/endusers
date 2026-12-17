@@ -2,10 +2,9 @@
 # in ci.yml proves a line ran under test; this proves a test would fail if the
 # line changed. A surviving mutant is a branch or value no assertion pins.
 #
-# - pull_request: mutates only the src/ and scripts/lib/ files the pull request
-#   adds or modifies, and fails when their mutation score is below the `break`
-#   threshold in stryker.config.mjs. Pull requests that touch neither tree skip
-#   the run.
+# - pull_request: starts only when a mutable JavaScript or MJS path under src/
+#   or scripts/lib/ changes. It mutates only those added or modified files and
+#   fails when their score is below the `break` threshold in stryker.config.mjs.
 # - workflow_dispatch: mutates the full set on request and keeps the HTML and
 #   JSON report as an artifact for the maintainer who asked for it. There is
 #   no scheduled full-tree run: the standing list of surviving mutants is not
@@ -17,6 +16,10 @@ name: Mutation testing
 
 on:
   pull_request:
+    paths:
+      - 'src/**/*.js'
+      - 'src/**/*.mjs'
+      - 'scripts/lib/**/*.mjs'
   workflow_dispatch:
 
 permissions:

@@ -48,8 +48,11 @@ takes a focused path
 ([ADR 0011](./adr/0011-content-focused-validation-for-documentation.md)): the
 coverage gate, advisory audit, data validators and browser suites are skipped,
 and the changed documents alone are linted and checked against the document
-contracts. Every other PR, including data, generated-content and mixed changes,
-takes the full path.
+contracts. A PR that changes only `.github/` still runs full validation and
+lint, but skips the unrelated browser suites; CodeQL continues to analyze
+workflow and composite-action changes. Mutation testing starts only when a PR
+changes files it can mutate under `src/` or `scripts/lib/`. Every other PR,
+including data, generated-content and mixed changes, takes the full path.
 
 ## Build & Test
 
@@ -67,8 +70,8 @@ takes the full path.
   ([ADR 0008](./adr/0008-scope-agent-findings-to-user-observable-change.md)).
   `npm run test:unit` alone skips the gate.
 - **End-to-end Tests**: required "End-to-end tests" CI check on every PR except
-  a document-only one. Needs a production build first, then a one-time browser
-  install:
+  document-only and `.github`-only changes. Needs a production build first,
+  then a one-time browser install:
   `npm run build:production && npx playwright install --with-deps chromium && npm run test:e2e`.
   Specs live in `tests/e2e/`; the suite serves `build/` on `localhost:3000`
   (override with `E2E_PORT`) and does not rebuild it for you.

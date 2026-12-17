@@ -30,6 +30,19 @@ const config = {
   ],
   compilers: { md: mdImports },
   ignoreDependencies: [
+    // Load-bearing markdown and SVG parsers used by scripts and tests.
+    'css-tree',
+    'mdast-util-from-markdown',
+    'mdast-util-gfm',
+    'mdast-util-mdx',
+    'micromark-extension-gfm',
+    'micromark-extension-mdxjs',
+    'sax',
+    // Used directly by tests that exercise Docusaurus and generated fixtures.
+    '@docusaurus/mdx-loader',
+    '@swc/core',
+    'fast-check',
+    'smol-toml',
     // Platform binding of @swc/core, pinned on purpose; see
     // tests/swc-native-binding-contract.test.mjs.
     '@swc/core-linux-x64-gnu',
