@@ -45,7 +45,9 @@ test.describe('user group pages', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(group.name)).toBeVisible();
-    await expect(dialog.getByRole('heading', { name: lead.name })).toBeVisible();
+    await expect(
+      dialog.getByRole('heading', { name: lead.name }),
+    ).toBeVisible();
 
     await dialog
       .getByRole('button', { name: `Close ${lead.name} profile` })
