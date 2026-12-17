@@ -1664,12 +1664,32 @@
       "id": "linkedin",
       "name": "LinkedIn",
       "slug": "linkedin",
-      "logo": "/img/end-user-members/fe744b002e631018-linkedin.svg",
-      "industries": [],
-      "projects": [],
-      "architectures": [],
+      "logo": "/img/architectures/linkedin-compute-platform/logo.svg",
+      "industries": ["Social Networking", "Software", "Technology"],
+      "projects": [
+        "Argo",
+        "Envoy",
+        "Fluent Bit",
+        "Helm",
+        "Kubernetes",
+        "Kyverno",
+        "OpenTelemetry",
+        "SPIFFE",
+        "cert-manager",
+        "containerd",
+        "etcd",
+        "gRPC"
+      ],
+      "architectures": [
+        {
+          "id": "linkedin-compute-platform",
+          "title": "Running self-managed Kubernetes on 500,000+ bare metal hosts",
+          "sourceUrl": "https://github.com/cncf/endusers/pull/2137"
+        }
+      ],
       "awards": [],
       "sourceAttribution": [
+        "https://github.com/cncf/endusers/pull/2137",
         "https://github.com/cncf/landscape/blob/24390d6527bf044ef0516eed2e06eee9d4340b83/landscape.yml",
         "https://www.linkedin.com"
       ],
