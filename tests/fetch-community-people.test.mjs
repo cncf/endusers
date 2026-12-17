@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { runScriptWithFetchMock } from './helpers-fetch-mock.mjs';
+import {
+  parseJsonOutput,
+  runScriptWithFetchMock,
+} from './helpers-fetch-mock.mjs';
 
 const OUTPUT = 'data/community-people.json';
 const ROSTER = 'data/community-roster.json';
@@ -25,10 +28,7 @@ function run({ fixtures, records = [], routes = [] }) {
 }
 
 function parseOutput(result) {
-  assert.equal(result.status, 0, `script failed:\n${result.stderr}`);
-  const raw = result.outputs[OUTPUT];
-  assert.ok(raw, 'expected the script to write data/community-people.json');
-  return JSON.parse(raw);
+  return parseJsonOutput(result, OUTPUT);
 }
 
 test('builds profiles from roster data alone when no GitHub handle is set', () => {

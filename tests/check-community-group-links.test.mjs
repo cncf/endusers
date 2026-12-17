@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { runScriptWithFetchMock } from './helpers-fetch-mock.mjs';
+import {
+  parseJsonOutput,
+  runScriptWithFetchMock,
+} from './helpers-fetch-mock.mjs';
 
 const OUTPUT = 'data/community-groups.json';
 const PUBLIC_SECTOR = 'repos/cncf/public-sector-user-group';
@@ -26,10 +29,7 @@ function run(routes, fixtures = { [OUTPUT]: STALE_REPORT }) {
 }
 
 function parseOutput(result) {
-  assert.equal(result.status, 0, `script failed:\n${result.stderr}`);
-  const raw = result.outputs[OUTPUT];
-  assert.ok(raw, `expected the script to write ${OUTPUT}`);
-  return JSON.parse(raw);
+  return parseJsonOutput(result, OUTPUT);
 }
 
 function bySlug(output, slug) {

@@ -44,6 +44,13 @@ Never assert counts or winner lists from memory.
   `validate:architectures` fails when it is behind them.
 - `/community/awards` is rendered from `data/awards.json`; winners are data
   entries, not pages.
+- The `## Leads` grid and participation facts on each
+  `docs/community/user-groups/<slug>/` page render `data/user-groups.json`,
+  generated from the End User TAB's governance file
+  (<https://github.com/cncf/tab/blob/main/gov.yaml>) with
+  `npm run collect:user-groups` and validated with
+  `npm run validate:user-groups`. Fix a lead or meeting upstream in cncf/tab,
+  not in the page.
 
 ## Build
 

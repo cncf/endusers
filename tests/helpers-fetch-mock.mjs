@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import {
   cpSync,
@@ -6,6 +7,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -16,7 +18,8 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 
 // Preload module source injected with `node --import`. It replaces globalThis.fetch
 // before the script under test is evaluated, so network-dependent scripts run
-// offline and deterministically. Routes match by substring against the URL.
+// offline and deterministically. Routes match by substring against the URL;
+// a route's body is served through both json() and text().
 const FETCH_STUB = `
 const routes = JSON.parse(process.env.ENDUSERS_FETCH_ROUTES ?? '[]');
 globalThis.fetch = async (input) => {
@@ -30,6 +33,9 @@ globalThis.fetch = async (input) => {
     status,
     headers: new Headers(route.headers ?? {}),
     json: async () => route.body ?? {},
+    // A string body is served verbatim, as a YAML or HTML source would be.
+    text: async () =>
+      typeof route.body === 'string' ? route.body : JSON.stringify(route.body ?? {}),
   };
 };
 `;
@@ -66,6 +72,8 @@ export function runScriptWithFetchMock({
     cpSync(join(repoRoot, 'scripts', 'lib'), join(work, 'scripts', 'lib'), {
       recursive: true,
     });
+    // The mirrored modules import parser packages by bare name.
+    symlinkSync(join(repoRoot, 'node_modules'), join(work, 'node_modules'));
     for (const [relativePath, content] of Object.entries(fixtures)) {
       const target = join(work, relativePath);
       mkdirSync(dirname(target), { recursive: true });
@@ -109,4 +117,18 @@ export function runScriptWithFetchMock({
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
+}
+
+/**
+ * Asserts a stubbed-fetch run succeeded and wrote `output`, and parses it.
+ *
+ * @param {ReturnType<typeof runScriptWithFetchMock>} result
+ * @param {string} output repo-relative path the script writes
+ * @returns {any} the parsed JSON
+ */
+export function parseJsonOutput(result, output) {
+  assert.equal(result.status, 0, `script failed:\n${result.stderr}`);
+  const raw = result.outputs[output];
+  assert.ok(raw, `expected the script to write ${output}`);
+  return JSON.parse(raw);
 }

@@ -5,11 +5,17 @@ description: Research cloud native collaboration for scientific workloads.
 slug: /community/user-groups/research
 ---
 
+import { UserGroupFacts, UserGroupLeads } from '@site/src/components/UserGroup';
+
 # Research User Group
 
 The [CNCF Research User Group](https://github.com/cncf/research-user-group)
 connects research organizations using cloud native technologies, with a focus on
 Kubernetes workloads and the needs of scientific computing.
+
+## Leads
+
+<UserGroupLeads group="research" />
 
 ## Focus areas
 
@@ -34,9 +40,10 @@ and the
 
 ## How to participate
 
+<UserGroupFacts group="research" />
+
 - Visit the [group repository](https://github.com/cncf/research-user-group) for
   its organization index, resources, and updates.
-- Join `#ug-research` on [CNCF Slack](https://slack.cncf.io/).
 
 ## Related resources
 

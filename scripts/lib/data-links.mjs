@@ -43,6 +43,7 @@ export const RENDERED_DATA_FILES = [
   'data/projects-born.json',
   'data/radar-reports.json',
   'data/survey-reports.json',
+  'data/user-groups.json',
 ];
 
 /**

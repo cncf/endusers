@@ -166,6 +166,16 @@ with `npm run collect:metrics`, validate with `npm run validate:metrics`, and
 build with `npm run build`. Do not edit generated metrics data manually; update
 `scripts/collect-metrics.mjs` instead.
 
+## User groups
+
+The `## Leads` grid and the participation facts on each
+`docs/community/user-groups/<slug>/` page are generated from
+`data/user-groups.json`, which `npm run collect:user-groups` builds from the
+End User TAB's [governance file](https://github.com/cncf/tab/blob/main/gov.yaml) and `npm run validate:user-groups` gates.
+A group is published only when its upstream `dir` has a page. Fix leads,
+meetings or contact channels upstream, not in the page; the narrative prose
+around them stays hand-written.
+
 ## Awards
 
 The `/community/awards` page is generated from `data/awards.json`. Winners are

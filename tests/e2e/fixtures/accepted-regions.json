@@ -14,7 +14,7 @@
     },
     {
       "file": "src/components/CommunityPeople/index.js",
-      "span": "121:43-121:49",
+      "span": "5:43-5:49",
       "class": "data-shape-guard",
       "reason": "`|| []` fallback taken only when a people section is missing from data/people.json."
     },

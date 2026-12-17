@@ -25,12 +25,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-node-deps
       - run: npm run fetch:community-people
+      - run: npm run collect:user-groups
       - run: npm run check:community-group-links
         env:
           GH_TOKEN: ${{ github.token }}
       - run: npm run fix:format
       - run: npm run validate:community-people
       - run: npm run validate:community-groups
+      - run: npm run validate:user-groups
       - run: npm run test:unit
       - run: npm run build
       - uses: ./.github/actions/open-automation-pr
@@ -39,4 +41,4 @@ jobs:
           commit-message: 'chore: refresh community profiles and group status'
           title: 'chore: refresh community profiles and group status'
           body: |
-            Automated refresh of the public GitHub profile data used by the End User Community lightboxes, and of the archived/reachable status recorded for each community group in data/community-groups.json.
+            Automated refresh of the public GitHub profile data used by the End User Community lightboxes, of the archived/reachable status recorded for each community group in data/community-groups.json, and of each user group's leads and participation details in data/user-groups.json from the End User TAB governance file (cncf/tab gov.yaml).
