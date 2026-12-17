@@ -1,11 +1,11 @@
 {
   "generated": true,
-  "generatedAt": "2026-12-14T03:32:48.475Z",
+  "generatedAt": "2026-12-17T03:21:31.810Z",
   "sources": {
     "landscape": {
       "repository": "https://github.com/cncf/landscape",
-      "revision": "4fd2075d387e93d5f1505ac4529e806333b6a07d",
-      "sourceUrl": "https://github.com/cncf/landscape/blob/4fd2075d387e93d5f1505ac4529e806333b6a07d/landscape.yml"
+      "revision": "d90a116a2263315b11e11f950784360db12c30fe",
+      "sourceUrl": "https://github.com/cncf/landscape/blob/d90a116a2263315b11e11f950784360db12c30fe/landscape.yml"
     },
     "architectures": {
       "repository": "https://github.com/cncf/architecture",
@@ -20,7 +20,7 @@
       "value": 269,
       "source": "landscape",
       "sourceUrl": "https://landscape.cncf.io/",
-      "collectedAt": "2026-12-14T03:32:48.475Z",
+      "collectedAt": "2026-12-17T03:21:31.810Z",
       "note": "Projects explicitly marked with a CNCF maturity level in landscape.yml."
     },
     {
@@ -29,7 +29,7 @@
       "value": 10,
       "source": "architectures",
       "sourceUrl": "https://github.com/cncf/architecture/tree/main/content/en/architectures",
-      "collectedAt": "2026-12-14T03:32:48.475Z",
+      "collectedAt": "2026-12-17T03:21:31.810Z",
       "note": "Published architecture directories under content/en/architectures."
     }
   ],
@@ -120,8 +120,8 @@
       "sourceUrl": "https://landscape.cncf.io/",
       "values": [
         {
-          "date": "2026-12-14",
-          "value": 650
+          "date": "2026-12-17",
+          "value": 652
         }
       ]
     },
@@ -165,7 +165,7 @@
     "generated": true,
     "source": "cncf/tab and cncf/architecture GitHub APIs",
     "sourceUrl": "https://github.com/cncf/tab/issues?q=is%3Aissue+label%3Aarea%2Freference-architecture",
-    "observedAt": "2026-12-14T03:32:48.475Z",
+    "observedAt": "2026-12-17T03:21:31.810Z",
     "cards": [
       {
         "id": "open-submissions",
