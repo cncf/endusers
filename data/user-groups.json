@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T15:29:45.471Z",
+  "fetchedAt": "2026-12-21T02:40:12.545Z",
   "source": "https://github.com/cncf/tab/blob/main/gov.yaml",
   "groups": [
     {
@@ -61,7 +61,7 @@
       "charter": "https://github.com/cncf/tab/blob/main/user-groups/public-sector/CHARTER.md",
       "website": {
         "name": "Public Sector User Group LFX Page",
-        "url": "https://app.lfx.dev/foundation/groups/10ab38a8-b18e-4df4-ba02-40d299392d1f"
+        "url": "https://app.lfx.dev/foundation/groups/4ee84691-7c89-4bbe-991d-0fff2702a0e1"
       },
       "meetings": [
         {
